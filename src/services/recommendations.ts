@@ -1,5 +1,5 @@
 import type { Airing, Channel, ProgramCategory } from '../types/tv'
-import { hasLargeImage } from '../utils/images'
+import { isSharpImage } from '../utils/images'
 import { addDays, broadcastDay, MINUTE, timeOn } from '../utils/time'
 import type { GuideIndex } from './guideIndex'
 
@@ -21,7 +21,7 @@ const scoreOf = ({ program, broadcast, channel }: Airing) => {
   const minutes = (broadcast.end - broadcast.start) / MINUTE
   return (
     CATEGORY_WEIGHT[program.category] +
-    (hasLargeImage(program.image) ? 3 : program.image ? 1 : -3) +
+    (isSharpImage(program.image) ? 4 : program.image ? 0 : -4) +
     (minutes >= 45 ? 2 : -1) +
     (program.description.length > 120 ? 2 : 0) +
     (channel.number ? Math.max(0, 13 - channel.number) / 3 : 0)
@@ -53,7 +53,11 @@ export const planEvening = (index: GuideIndex, channels: Channel[], now: number)
   }
 
   if (now > evening.start) {
-    const live = best(index.liveOn(channels, now).filter(({ broadcast }) => broadcast.end - now > 15 * MINUTE))
+    const hidesPrimeTime = ({ broadcast }: Airing) => broadcast.start < evening.prime && broadcast.end > evening.prime + 30 * MINUTE
+    const live = best(
+      index.liveOn(channels, now).filter(({ broadcast }) => broadcast.end - now > 15 * MINUTE),
+      (airing) => (hidesPrimeTime(airing) ? -8 : 0),
+    )
     if (live) add(live)
   }
 
@@ -71,7 +75,8 @@ export const planEvening = (index: GuideIndex, channels: Channel[], now: number)
 export const headlineIndex = (plan: Airing[]) => {
   const top = best(plan, ({ broadcast }) => {
     const hour = new Date(broadcast.start).getHours()
-    return hour >= 20 && hour < 22 ? 3 : 0
+    if (hour >= 20 && hour < 22) return 3
+    return hour >= 23 || hour < 6 ? -5 : 0
   })
   return top ? plan.indexOf(top) : 0
 }
@@ -93,7 +98,7 @@ export const weekHighlights = (index: GuideIndex, channels: Channel[], today: Da
     const pick = best(
       index
         .startingBetween(channels, timeOn(day, 20, 40), timeOn(day, 22))
-        .filter(({ program }) => hasLargeImage(program.image) && !seen.has(program.id)),
+        .filter(({ program }) => isSharpImage(program.image) && !seen.has(program.id)),
       ({ program, channel }) => (program.category === previous?.program.category ? -3 : 0) + (channel.id === previous?.channel.id ? -3 : 0),
     )
     if (!pick) continue
