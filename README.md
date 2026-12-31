@@ -72,6 +72,7 @@ flowchart LR
 ```
 
 ```text
+api/                Redéploiement quotidien
 scripts/            Import, nettoyage et classement des programmes
 src/
   components/
@@ -122,6 +123,12 @@ L'interface dépend uniquement du format décrit dans `src/services/feedFormat.t
 
 - renvoyer `index.html` pour les routes de l'application, comme `/guide` ;
 - relancer la construction chaque jour pour garder des programmes à jour.
+
+### Mise à jour automatique sur Vercel
+
+Chaque matin vers 5 h 30, heure de Paris, une tâche planifiée appelle `api/redeploy.ts`. Cette fonction privée relance le déploiement, qui télécharge les nouveaux programmes. Si le flux est indisponible, la construction échoue et la version précédente reste en ligne.
+
+Pour l'activer sur un autre projet Vercel, créez un *deploy hook* sur la branche `main`, puis enregistrez son adresse dans la variable secrète `DEPLOY_HOOK_URL`.
 
 ## Limites connues
 
