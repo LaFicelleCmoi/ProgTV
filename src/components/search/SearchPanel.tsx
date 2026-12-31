@@ -206,7 +206,7 @@ const ProgramResult = ({ program, now }: { program: ListedProgram; now: number }
   const image = airing ? index.airingById(airing.id)?.program.image : undefined
   return (
     <>
-      <ProgramImage program={{ image, category: program.category }} className="h-14 w-24 shrink-0 rounded-xl" />
+      <ProgramImage program={{ image, category: program.category }} size="thumb" className="h-14 w-24 shrink-0 rounded-xl" />
       <span className="min-w-0 flex-1">
         <span className="block truncate font-semibold">{program.title}</span>
         <span className="block truncate text-sm text-muted">{program.genre || CATEGORY_LABELS[program.category]}</span>
