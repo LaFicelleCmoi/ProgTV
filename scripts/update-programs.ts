@@ -8,6 +8,7 @@ import type { ReadableStream } from 'node:stream/web'
 import type { Manifest, ListingEntry, RawBroadcast } from '../src/services/feedFormat.ts'
 import type { Channel, ChannelOffer, ChannelTheme, ProgramCategory } from '../src/types/tv.ts'
 import { categoryOf, genreOf, isAdult, isEmpty, themeFrom } from './classify.ts'
+import { improveImages } from './images.ts'
 import { plain, slug } from './text.ts'
 import { readXmltv, type XmlProgramme } from './xmltv.ts'
 
@@ -187,6 +188,8 @@ const main = async () => {
       },
     )
 
+    const improved = improveImages([...schedule.values()].flat())
+
     const channels: Channel[] = []
     const broadcastsOf = new Map<string, RawBroadcast[]>()
     const unmatched: string[] = []
@@ -273,6 +276,7 @@ const main = async () => {
 
     const total = [...broadcastsOf.values()].reduce((sum, list) => sum + list.length, 0)
     console.log(`${channels.length} chaînes (${silent.length} sans horaires), ${total} diffusions, du ${orderedDays[0]} au ${orderedDays.at(-1)}`)
+    console.log(`${improved} images remplacées par une meilleure version`)
     if (process.argv.includes('--verbose')) {
       console.log('Hors référentiel :', unmatched.join(' | '))
       console.log('Sans horaires :', silent.map(({ name }) => name).join(' | '))
