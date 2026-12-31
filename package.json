@@ -1,0 +1,39 @@
+{
+  "name": "tvora",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "programmes": "node scripts/update-programs.ts",
+    "predev": "node scripts/update-programs.ts --if-stale",
+    "dev": "vite",
+    "prebuild": "node scripts/update-programs.ts --if-stale",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.98.0",
+    "motion": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "description": "Guide TV moderne des chaînes francophones"
+}
