@@ -1,11 +1,38 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!programmes/|assets/).*)", "destination": "/index.html" }],
+  "rewrites": [
+    {
+      "source": "/((?!programmes/|assets/).*)",
+      "destination": "/index.html"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
-  ]
+  ],
+  "functions": {
+    "api/redeploy.ts": {
+      "maxDuration": 30,
+      "experimentalTriggers": [
+        {
+          "type": "schedule/v1beta"
+        }
+      ]
+    }
+  },
+  "schedules": {
+    "mise-a-jour-quotidienne": {
+      "schedule": "30 5 * * *",
+      "timezone": "Europe/Paris",
+      "function": "api/redeploy"
+    }
+  }
 }
