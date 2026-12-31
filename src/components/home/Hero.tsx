@@ -50,7 +50,7 @@ const Ambilight = ({ airing }: { airing: Airing }) => (
     <AnimatePresence initial={false}>
       <motion.img
         key={airing.program.id}
-        src={airing.program.image ? sizedImage(airing.program.image, 'small') : undefined}
+        src={airing.program.image ? sizedImage(airing.program.image, 'thumb') : undefined}
         alt=""
         referrerPolicy="no-referrer"
         className="absolute inset-0 size-full object-cover opacity-55 blur-3xl saturate-150"
@@ -81,10 +81,10 @@ const HeroScreen = ({ airing, now }: { airing: Airing; now: number }) => {
           transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
         >
           <ProgramImage program={program} size="large" priority className="size-full" />
-          <div className="absolute inset-0 bg-linear-to-t from-panel via-panel/15 via-35% to-transparent lg:bg-linear-to-r lg:from-panel lg:via-panel/60 lg:via-20%" />
+          <div className="absolute inset-0 bg-linear-to-t from-panel via-panel/15 via-35% to-transparent lg:bg-linear-to-r lg:from-panel lg:via-panel/50 lg:via-18% lg:to-45%" />
         </motion.div>
       </AnimatePresence>
-      <div className="w-full p-6 pt-0 sm:p-10 sm:pt-0 lg:w-[47%] lg:p-14 lg:pr-6">
+      <div className="w-full p-6 pt-0 sm:p-10 sm:pt-0 lg:w-[44%] lg:p-14 lg:pr-6">
         <p className="text-lg font-semibold sm:text-xl">
           {channel.name}, {formatWhen(broadcast.start, broadcast.end, now).toLowerCase()}
         </p>
