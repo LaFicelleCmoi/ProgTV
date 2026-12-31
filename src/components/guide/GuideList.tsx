@@ -51,7 +51,7 @@ export const GuideList = memo(({ channels, time, now, category, isLoading, onOpe
               <ChevronRight className="ml-auto size-5 text-muted" />
             </Link>
             <button type="button" onClick={() => onOpen(broadcast.id)} className="flex w-full items-center gap-4 rounded-xl text-left">
-              <ProgramImage program={program} className="h-[4.5rem] w-28 shrink-0 rounded-xl" />
+              <ProgramImage program={program} size="thumb" className="h-[4.5rem] w-28 shrink-0 rounded-xl" />
               <span className="min-w-0 flex-1">
                 <span className="line-clamp-2 leading-snug font-semibold">{program.title}</span>
                 <span className="mt-0.5 block text-sm text-muted">
