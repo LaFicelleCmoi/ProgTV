@@ -20,10 +20,12 @@ const ICONS: Record<ProgramCategory, LucideIcon> = {
   jeunesse: Baby,
 }
 
-export const ProgramImage = ({ program, size = 'small', priority = false, className = '' }: ProgramImageProps) => {
-  const [failedUrl, setFailedUrl] = useState<string | null>(null)
+export const ProgramImage = ({ program, size = 'card', priority = false, className = '' }: ProgramImageProps) => {
+  const [failedUrls, setFailedUrls] = useState<readonly string[]>([])
+  const { image } = program
+  const source = image ? [sizedImage(image, size), image].find((url) => !failedUrls.includes(url)) : undefined
 
-  if (!program.image || failedUrl === program.image) {
+  if (!source) {
     const Icon = ICONS[program.category]
     return (
       <span aria-hidden="true" className={`grid place-items-center bg-raised text-muted ${className}`}>
@@ -34,16 +36,16 @@ export const ProgramImage = ({ program, size = 'small', priority = false, classN
 
   return (
     <img
-      key={program.image}
-      src={sizedImage(program.image, size)}
+      key={source}
+      src={source}
       alt=""
       loading={priority ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}
       decoding="async"
       referrerPolicy="no-referrer"
       draggable={false}
-      onError={() => setFailedUrl(program.image ?? null)}
-      className={`bg-raised object-cover ${className}`}
+      onError={() => setFailedUrls((urls) => [...urls, source])}
+      className={`bg-raised object-cover object-[50%_25%] ${className}`}
     />
   )
 }
