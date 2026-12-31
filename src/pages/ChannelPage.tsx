@@ -73,7 +73,7 @@ export const ChannelPage = () => {
                   <span className="line-clamp-2 text-sm leading-snug text-muted">{program.genre}. {program.summary}</span>
                   {isLive ? <ProgressBar start={broadcast.start} end={broadcast.end} now={now} className="mt-3" /> : null}
                 </span>
-                <ProgramImage program={program} className={`h-16 w-20 rounded-xl sm:h-20 sm:w-36 ${isPast ? 'opacity-50' : ''}`} />
+                <ProgramImage program={program} size="thumb" className={`h-16 w-20 rounded-xl sm:h-20 sm:w-36 ${isPast ? 'opacity-50' : ''}`} />
               </button>
             </li>
           )
