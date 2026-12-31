@@ -22,6 +22,7 @@ export const AiringRow = memo(({ airing, when, showSummary = false, onOpen }: Ai
       >
         <ProgramImage
           program={program}
+          size={showSummary ? 'card' : 'thumb'}
           className={`shrink-0 rounded-xl ${showSummary ? 'h-24 w-32 sm:h-28 sm:w-48' : 'h-16 w-24 sm:h-20 sm:w-32'}`}
         />
         <span className="min-w-0">
