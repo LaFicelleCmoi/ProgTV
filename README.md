@@ -109,7 +109,8 @@ Les programmes proviennent de [XML TV Fr](https://xmltvfr.fr/), un flux public m
 2. associe chaque chaîne à la liste de référence `scripts/channels.json` ;
 3. écarte les chaînes et programmes pour adultes, ainsi que les plages vides ;
 4. déduit la catégorie de chaque programme et corrige les chevauchements ;
-5. écrit des fichiers JSON compacts dans `public/programmes`, un dossier exclu de Git.
+5. remplace les images de faible définition par une meilleure photo du même programme, quand le flux en contient une ;
+6. écrit des fichiers JSON compacts dans `public/programmes`, un dossier exclu de Git.
 
 Certaines chaînes ne communiquent pas leurs horaires au flux. Le guide l'indique clairement.
 
